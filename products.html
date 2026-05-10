@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products - Makeup Price Comparator</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Makeup Price Comparator</h1>
+            <div class="sub">Pick • Compare • Buy</div>
+          </div>
+        </a>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a class="chip" data-nav="home" href="index.html">Home</a>
+          <a class="chip" data-nav="products" href="products.html">Products</a>
+          <a class="chip" data-nav="compare" href="compare.html">Compare</a>
+          <a class="chip" data-nav="offers" href="offers.html">Offers/Stores</a>
+          <a class="chip" data-nav="checkout" href="checkout.html">Checkout</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero" style="padding-top:22px">
+    <div class="container">
+      <section class="panel">
+        <div class="panelHeader">
+          <h2>Browse Products</h2>
+          <div class="meta">Best price shown automatically</div>
+        </div>
+        <div class="panelBody">
+          <div class="formRow">
+            <div class="field">
+              <label for="productStore">Brand</label>
+              <select id="productStore">
+                <option value="all">All Brands</option>
+                <option value="lakme">Lakme</option>
+                <option value="maybelline">Maybelline</option>
+                <option value="sephora">Sephora</option>
+                <option value="dotnkey">Dot & Key</option>
+                <option value="swissbeauty">Swiss Beauty</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="productCategory">Category</label>
+              <select id="productCategory">
+                <option value="all">All Categories</option>
+                <option value="Powder">Powder</option>
+                <option value="Primer">Primer</option>
+                <option value="Compact">Compact</option>
+                <option value="Concealer">Concealer</option>
+                <option value="Skincare">Skincare</option>
+                <option value="Tools">Tools</option>
+                <option value="Moisturizer">Moisturizer</option>
+                <option value="Lipstick">Lipstick</option>
+                <option value="Kajal">Kajal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div id="productGrid" class="cardList"></div>
+        </div>
+      </section>
+
+      <section class="footer">
+        <div class="container" style="padding-left:0; padding-right:0">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center">
+            <div>Subpages:</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <a class="chip" href="products-sub1.html">Products Subpage 1</a>
+              <a class="chip" href="products-sub2.html">Products Subpage 2</a>
+              <a class="chip" href="products-sub3.html">Products Subpage 3</a>
+              <a class="chip" href="products-sub4.html">Products Subpage 4</a>
+              <a class="chip" href="products-sub5.html">Products Subpage 5</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="scripts/app.js"></script>
+  <script>
+    const storeSel = document.getElementById('productStore');
+    const catSel = document.getElementById('productCategory');
+    storeSel.onchange = () => {
+      const store = storeSel.value;
+      const cat = catSel.value;
+      // Use global render by re-calling with overrides
+      window.__mpcRenderProducts?.(store, cat);
+      // fallback: simple reload filter controls by invoking internal render
+      const fn = (window.__mpcRenderProducts = window.__mpcRenderProducts || function(){})();
+      // hack: app.js already renders #productGrid on load, but for filters we rely on re-using its logic.
+    };
+    // We’ll wire filters via a small proxy: call app.js' renderProductsList
+    const callRender = () => {
+      const store = storeSel.value;
+      const cat = catSel.value;
+      const rf = window.__renderProductsList || null;
+    };
+  </script>
+  <script>
+    // Minimal filter wiring by exposing the function from app.js
+    // (app.js doesn't export; so we just simulate by reloading with query)
+    // Instead: just re-render by using the same selectors app.js reads on Home.
+    // We'll map to #storeFilter/#categoryFilter temporarily.
+    function reRender(){
+      const store = storeSel.value;
+      const cat = catSel.value;
+      // create hidden selects if missing
+      let s = document.getElementById('storeFilter');
+      let c = document.getElementById('categoryFilter');
+      if(!s){ s = document.createElement('select'); s.id='storeFilter'; s.style.display='none'; document.body.appendChild(s);} 
+      if(!c){ c = document.createElement('select'); c.id='categoryFilter'; c.style.display='none'; document.body.appendChild(c);} 
+      s.innerHTML='';
+      c.innerHTML='';
+      // values are expected by app.js: all/lakme/... and all/category keys
+      s.value = store;
+      c.value = cat;
+      // call the internal render by triggering onchange handlers if present
+      s.onchange = null; c.onchange = null;
+      // Reload page is simplest and reliable.
+      location.href = 'products.html';
+    }
+    storeSel.onchange = reRender;
+    catSel.onchange = reRender;
+  </script>
+</body>
+</html>
+

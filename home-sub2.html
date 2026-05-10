@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Subpage 2 - Makeup Price Comparator</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Makeup Price Comparator</h1>
+          <div class="sub">Beauty & value</div>
+        </div>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a class="chip" data-nav="home" href="index.html">Home</a>
+        <a class="chip" data-nav="products" href="products.html">Products</a>
+        <a class="chip" data-nav="compare" href="compare.html">Compare</a>
+        <a class="chip" data-nav="offers" href="offers.html">Offers/Stores</a>
+        <a class="chip" data-nav="checkout" href="checkout.html">Checkout</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="hero" style="padding-top:22px">
+  <div class="container">
+    <section class="panel">
+      <div class="panelHeader">
+        <h2>Home Subpage 2: How it works</h2>
+        <div class="meta">Simple flow</div>
+      </div>
+      <div class="panelBody">
+        <div class="cardList" style="grid-template-columns: repeat(3, 1fr)">
+          <div class="productCard">
+            <div class="productTop"><div class="badge"><span class="dot"></span> 1</div><p class="productName" style="margin-top:8px">Pick product</p><p class="productBrand">Choose a brand & category</p></div>
+            <div class="productBody"><div style="color:var(--muted); font-size:13px; line-height:1.6">Browse Products or jump to Compare.</div></div>
+          </div>
+          <div class="productCard">
+            <div class="productTop"><div class="badge"><span class="dot" style="background:var(--brand2)"></span> 2</div><p class="productName" style="margin-top:8px">Compare prices</p><p class="productBrand">Cheapest shows first</p></div>
+            <div class="productBody"><div style="color:var(--muted); font-size:13px; line-height:1.6">Compare across platforms using demo data.</div></div>
+          </div>
+          <div class="productCard">
+            <div class="productTop"><div class="badge"><span class="dot" style="background:var(--ok)"></span> 3</div><p class="productName" style="margin-top:8px">Add & checkout</p><p class="productBrand">Cart is stored locally</p></div>
+            <div class="productBody"><div style="color:var(--muted); font-size:13px; line-height:1.6">Use Checkout (demo) to place an order.</div></div>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button class="ghostBtn" onclick="location.href='offers.html'">View Offers</button>
+          <button class="primaryBtn" onclick="location.href='checkout.html'">Go to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="container" style="padding-left:0; padding-right:0">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center">
+          <div>Home Subpages:</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="chip" href="home-sub1.html">Subpage 1</a>
+            <a class="chip" href="home-sub2.html">Subpage 2</a>
+            <a class="chip" href="home-sub3.html">Subpage 3</a>
+            <a class="chip" href="home-sub4.html">Subpage 4</a>
+            <a class="chip" href="home-sub5.html">Subpage 5</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="scripts/app.js"></script>
+</body>
+</html>
+

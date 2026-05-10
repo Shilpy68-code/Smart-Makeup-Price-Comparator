@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Subpage 1 - Makeup Price Comparator</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Makeup Price Comparator</h1>
+          <div class="sub">Beauty deals</div>
+        </div>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a class="chip" data-nav="home" href="index.html">Home</a>
+        <a class="chip" data-nav="products" href="products.html">Products</a>
+        <a class="chip" data-nav="compare" href="compare.html">Compare</a>
+        <a class="chip" data-nav="offers" href="offers.html">Offers/Stores</a>
+        <a class="chip" data-nav="checkout" href="checkout.html">Checkout</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="hero" style="padding-top:22px">
+  <div class="container">
+    <section class="panel">
+      <div class="panelHeader">
+        <h2>Home Subpage 1: Why compare?</h2>
+        <div class="meta">Save more, shop smarter</div>
+      </div>
+      <div class="panelBody">
+        <div class="grid2">
+          <div class="panel" style="box-shadow:none;background:rgba(255,255,255,.03)">
+            <div class="panelHeader"><h2>Cheapest first</h2><div class="meta">Demo pricing</div></div>
+            <div class="panelBody" style="color:var(--muted)">
+              See prices across Amazon, Nykaa, Myntra, Flipkart & Official Websites.
+              Add items to your cart instantly.
+            </div>
+          </div>
+          <div class="panel" style="box-shadow:none;background:rgba(255,255,255,.03)">
+            <div class="panelHeader"><h2>Brand & category</h2><div class="meta">Quick filters</div></div>
+            <div class="panelBody" style="color:var(--muted)">
+              Filter by Lakme, Maybelline, Sephora, Dot & Key, Swiss Beauty.
+              Choose Powder, Primer, Concealer, Skincare & more.
+            </div>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button class="primaryBtn" onclick="location.href='products.html'">Browse Products</button>
+          <button class="ghostBtn" onclick="location.href='compare.html'">Compare Prices</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="container" style="padding-left:0; padding-right:0">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center">
+          <div>Home Subpages:</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="chip" href="home-sub1.html">Subpage 1</a>
+            <a class="chip" href="home-sub2.html">Subpage 2</a>
+            <a class="chip" href="home-sub3.html">Subpage 3</a>
+            <a class="chip" href="home-sub4.html">Subpage 4</a>
+            <a class="chip" href="home-sub5.html">Subpage 5</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="scripts/app.js"></script>
+</body>
+</html>
+

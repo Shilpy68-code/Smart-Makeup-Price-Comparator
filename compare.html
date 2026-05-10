@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compare - Makeup Price Comparator</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Makeup Price Comparator</h1>
+            <div class="sub">Compare & Buy</div>
+          </div>
+        </a>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a class="chip" data-nav="home" href="index.html">Home</a>
+          <a class="chip" data-nav="products" href="products.html">Products</a>
+          <a class="chip" data-nav="compare" href="compare.html">Compare</a>
+          <a class="chip" data-nav="offers" href="offers.html">Offers/Stores</a>
+          <a class="chip" data-nav="checkout" href="checkout.html">Checkout</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero" style="padding-top:22px">
+    <div class="container">
+      <section class="panel">
+        <div class="panelHeader">
+          <h2>Price Comparison</h2>
+          <div class="meta">Cheapest platform first</div>
+        </div>
+        <div class="panelBody">
+          <div class="formRow" style="align-items:end">
+            <div class="field">
+              <label for="productSelect">Choose product</label>
+              <select id="productSelect"></select>
+            </div>
+            <div class="field" style="min-width:260px">
+              <label>Selected product</label>
+              <div class="badge" style="justify-content:flex-start; width:100%">
+                <span class="dot" style="background:linear-gradient(135deg, var(--brand), var(--brand2))"></span>
+                <span id="compareTitle">Product</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <table class="table" aria-label="Comparison table">
+            <thead>
+              <tr>
+                <th>Shopping platform</th>
+                <th>Price (demo)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="compareTable"></tbody>
+          </table>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+            <button class="ghostBtn" onclick="location.href='products.html'">Back to Products</button>
+            <button class="primaryBtn" onclick="location.href='checkout.html'">Go to Checkout</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="footer">
+        <div class="container" style="padding-left:0; padding-right:0">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center">
+            <div>Subpages:</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <a class="chip" href="compare-sub1.html">Compare Subpage 1</a>
+              <a class="chip" href="compare-sub2.html">Compare Subpage 2</a>
+              <a class="chip" href="compare-sub3.html">Compare Subpage 3</a>
+              <a class="chip" href="compare-sub4.html">Compare Subpage 4</a>
+              <a class="chip" href="compare-sub5.html">Compare Subpage 5</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
+

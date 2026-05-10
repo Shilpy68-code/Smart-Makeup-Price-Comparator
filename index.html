@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Makeup Price Comparator</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Makeup Price Comparator</h1>
+            <div class="sub">Lakme • Maybelline • Sephora • Dot & Key • Swiss Beauty</div>
+          </div>
+        </a>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a class="chip" data-nav="home" href="index.html">Home</a>
+          <a class="chip" data-nav="products" href="products.html">Products</a>
+          <a class="chip" data-nav="compare" href="compare.html">Compare</a>
+          <a class="chip" data-nav="offers" href="offers.html">Offers/Stores</a>
+          <a class="chip" data-nav="checkout" href="checkout.html">Checkout</a>
+          <a class="chip" href="home-sub1.html">Home Subpage</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="container">
+      <div class="heroGrid">
+        <section class="heroCard">
+          <div class="kicker">Find your best deal—fast</div>
+          <h2 class="heroTitle"><span class="gradientText">Compare beauty prices</span> across platforms & buy instantly.</h2>
+          <p class="heroDesc">
+            Browse products from top beauty brands and instantly see the cheapest price across shopping platforms.
+            This is a front-end demo (client-side) with a polished aesthetic UI.
+          </p>
+
+          <div class="ctaRow">
+            <button class="primaryBtn" onclick="location.href='products.html'">Shop Products</button>
+            <button class="ghostBtn" onclick="location.href='compare.html'">Start Comparison</button>
+            <button class="ghostBtn" onclick="location.href='checkout.html'">Go to Checkout</button>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="grid2">
+            <div>
+              <div class="panel" style="background:rgba(255,255,255,.045)">
+                <div class="panelHeader">
+                  <h2>Quick Filters</h2>
+                  <div class="meta">Pick a brand • category</div>
+                </div>
+                <div class="panelBody">
+                  <div class="formRow">
+                    <div class="field">
+                      <label for="storeFilter">Brand</label>
+                      <select id="storeFilter">
+                        <option value="all">All Brands</option>
+                        <option value="lakme">Lakme</option>
+                        <option value="maybelline">Maybelline</option>
+                        <option value="sephora">Sephora</option>
+                        <option value="dotnkey">Dot & Key</option>
+                        <option value="swissbeauty">Swiss Beauty</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="categoryFilter">Category</label>
+                      <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Powder">Powder</option>
+                        <option value="Primer">Primer</option>
+                        <option value="Compact">Compact</option>
+                        <option value="Concealer">Concealer</option>
+                        <option value="Skincare">Skincare</option>
+                        <option value="Tools">Tools</option>
+                        <option value="Moisturizer">Moisturizer</option>
+                        <option value="Lipstick">Lipstick</option>
+                        <option value="Kajal">Kajal</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px; color:var(--muted2); font-size:12px">Showing best price across platforms (demo data).</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel" id="authModal">
+                <div class="panelHeader">
+                  <h2 id="authTitle">Welcome back</h2>
+                  <div class="meta">
+                    <span id="userChip" class="badge" style="display:none"></span>
+                  </div>
+                </div>
+                <div class="panelBody">
+                  <div style="display:flex; gap:10px; justify-content:space-between; align-items:center; margin-bottom:10px">
+                    <button class="ghostBtn" id="authPrimary" type="button">Login / Register</button>
+                  </div>
+
+                  <form id="authForm">
+                    <input type="hidden" id="authMode" value="login" />
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px">
+                      <div class="badge" style="cursor:pointer" onclick="document.getElementById('authMode').value='login'; document.getElementById('authNameWrap').style.display='none'; document.getElementById('authTitle').textContent='Welcome back';">Login</div>
+                      <div class="badge" style="cursor:pointer" onclick="document.getElementById('authMode').value='register'; document.getElementById('authNameWrap').style.display='block'; document.getElementById('authTitle').textContent='Create your Beauty Account';">Register</div>
+                    </div>
+
+                    <div class="field" id="authNameWrap" style="display:none; margin-bottom:10px">
+                      <label for="authName">Name</label>
+                      <input id="authName" type="text" placeholder="Your name" />
+                    </div>
+
+                    <div class="field" style="margin-bottom:10px">
+                      <label for="authEmail">Email</label>
+                      <input id="authEmail" type="email" placeholder="you@example.com" required />
+                    </div>
+
+                    <div class="field" style="margin-bottom:14px">
+                      <label for="authPassword">Password</label>
+                      <input id="authPassword" type="password" placeholder="••••••••" required />
+                    </div>
+
+                    <button class="primaryBtn" type="submit" style="width:100%">Continue</button>
+                    <div style="margin-top:10px; color:var(--muted2); font-size:12px">
+                      Demo auth uses <b>localStorage</b>. No real network calls.
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div style="margin-top:14px; color:var(--muted2); font-size:12px">Tip: After login, add items and check out on the Checkout page.</div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel" style="align-self:stretch">
+          <div class="panelHeader">
+            <h2>Featured Deals</h2>
+            <div class="meta">Best price picks</div>
+          </div>
+          <div class="panelBody">
+            <div id="productGrid" class="cardList" style="grid-template-columns: repeat(1, 1fr)"></div>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <button class="ghostBtn" style="flex:1" onclick="location.href='compare.html'">Compare Now</button>
+              <button class="ghostBtn" style="flex:1" onclick="location.href='offers.html'">View Offers</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <section class="footer">
+    <div class="container">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center">
+        <div>© <span id="y"></span> Makeup Price Comparator</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="chip" href="home-sub2.html">Home Subpage 2</a>
+          <a class="chip" href="home-sub3.html">Home Subpage 3</a>
+          <a class="chip" href="home-sub4.html">Home Subpage 4</a>
+          <a class="chip" href="home-sub5.html">Home Subpage 5</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="scripts/app.js"></script>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
+

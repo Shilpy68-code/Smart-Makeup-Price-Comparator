@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout - Makeup Price Comparator</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Makeup Price Comparator</h1>
+            <div class="sub">Secure Checkout (Demo)</div>
+          </div>
+        </a>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a class="chip" data-nav="home" href="index.html">Home</a>
+          <a class="chip" data-nav="products" href="products.html">Products</a>
+          <a class="chip" data-nav="compare" href="compare.html">Compare</a>
+          <a class="chip" data-nav="offers" href="offers.html">Offers/Stores</a>
+          <a class="chip" data-nav="checkout" href="checkout.html">Checkout</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero" style="padding-top:22px">
+    <div class="container">
+      <section class="panel">
+        <div class="panelHeader">
+          <h2>Your Cart</h2>
+          <div class="meta">Adjust quantities • place order</div>
+        </div>
+        <div class="panelBody">
+          <table class="table" aria-label="Cart table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Unit price</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="cartTbody"></tbody>
+          </table>
+
+          <div class="hr"></div>
+
+          <div style="display:flex; gap:14px; justify-content:space-between; flex-wrap:wrap; align-items:flex-end">
+            <div>
+              <div class="small">Total</div>
+              <div style="font-size:24px; font-weight:950" id="cartTotal">₹0</div>
+              <div class="small" style="margin-top:6px">Prices are demo values. Checkout clears the cart.</div>
+            </div>
+            <div style="min-width:260px">
+              <button id="placeOrder" class="primaryBtn" style="width:100%; padding:13px 14px">Place Order</button>
+              <div style="margin-top:10px; color:var(--muted2); font-size:12px">Login required (demo).</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="footer">
+        <div class="container" style="padding-left:0; padding-right:0">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center">
+            <div>Subpages:</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <a class="chip" href="checkout-sub1.html">Checkout Subpage 1</a>
+              <a class="chip" href="checkout-sub2.html">Checkout Subpage 2</a>
+              <a class="chip" href="checkout-sub3.html">Checkout Subpage 3</a>
+              <a class="chip" href="checkout-sub4.html">Checkout Subpage 4</a>
+              <a class="chip" href="checkout-sub5.html">Checkout Subpage 5</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
+
